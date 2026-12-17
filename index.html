@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>판교센터 인수인계서 · 모바일 가이드</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            pblue: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              300: '#7DD3FC',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+            ppink: {
+              50: '#FDF2F8',
+              100: '#FCE7F3',
+              200: '#FBCFE8',
+              300: '#F9A8D4',
+              400: '#F472B6',
+              500: '#EC4899',
+              600: '#DB2777',
+              700: '#BE185D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background: linear-gradient(180deg, #F0F9FF 0%, #FDF2F8 100%);
+      background-attachment: fixed;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 가로 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 탭 전환 애니메이션 */
+    .tab-pane {
+      display: none;
+      animation: fadeSlideUp 0.2s ease-out;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 토스트 애니메이션 */
+    #toast {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    /* PC 인쇄용 스타일 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11px;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      header {
+        position: static !important;
+        background: #ffffff !important;
+        border-bottom: 2px solid #38BDF8 !important;
+        box-shadow: none !important;
+      }
+      main {
+        padding: 12px 0 !important;
+      }
+      .tab-pane {
+        display: block !important;
+        page-break-after: always;
+        margin-bottom: 20px;
+      }
+      .tab-pane:last-of-type {
+        page-break-after: auto;
+      }
+      .print-title {
+        display: block !important;
+        font-size: 14px;
+        font-weight: 700;
+        color: #0369A1;
+        border-bottom: 2px solid #FBCFE8;
+        padding-bottom: 4px;
+        margin: 10px 0;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+    }
+    .print-title {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+  <!-- 모바일 앱 컨테이너 (PC에서도 깔끔한 중앙 앱 뷰 유지) -->
+  <div class="app-shell w-full max-w-md min-h-screen flex flex-col bg-white/40 backdrop-blur-xs shadow-xl relative">
+
+    <!-- 1. 상단 스티키 헤더 -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-pblue-200 via-pblue-100 to-ppink-100 border-b border-ppink-200/80 shadow-sm px-4 pt-3.5 pb-3">
+      <div class="flex items-start justify-between gap-2 mb-2.5">
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-tight">
+            판교센터 인수인계서
+          </h1>
+          <p class="text-xs font-medium text-pblue-700 mt-0.5 flex items-center gap-1">
+            <i class="fa-solid fa-location-dot text-ppink-500"></i>
+            <span>삼환하이펙스 B동 · 모바일 가이드</span>
+          </p>
+        </div>
+        <button onclick="window.print()" class="no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 border border-pblue-200 text-pblue-700 text-xs font-bold shadow-sm active:scale-95 transition">
+          <i class="fa-solid fa-print text-ppink-500"></i>
+          <span>인쇄</span>
+        </button>
+      </div>
+
+      <!-- 오늘의 업무 진행률 바 (실시간 반영) -->
+      <div class="no-print bg-white/80 rounded-xl px-3 py-2 border border-white shadow-sm">
+        <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+          <span class="text-slate-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-sparkles text-ppink-500"></i>
+            오늘의 업무 진행률
+          </span>
+          <span id="progress-label" class="text-pblue-700">0 / 14 완료 (0%)</span>
+        </div>
+        <div class="w-full h-2.5 bg-pblue-50 rounded-full overflow-hidden border border-pblue-100">
+          <div id="progress-fill" class="h-full bg-gradient-to-r from-pblue-400 via-sky-300 to-ppink-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 (하단 탭 높이만큼 여백 확보) -->
+    <main class="flex-1 px-3.5 pt-3.5 pb-24 space-y-4">
+
+      <!-- ==================== 탭 1: 업무 체크 ==================== -->
+      <section id="tab-tasks" class="tab-pane active">
+        <h2 class="print-title">1. 매일 해야 하는 업무 (14개)</h2>
+
+        <!-- 검색창 & 초기화 버튼 -->
+        <div class="no-print flex items-center gap-2 mb-3">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-pblue-400 text-xs"></i>
+            <input id="task-search" type="text" placeholder="업무·품목·키워드 검색" class="w-full pl-8 pr-3 py-2.5 text-sm bg-white border border-pblue-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-ppink-300/60 focus:border-ppink-300">
+          </div>
+          <button id="reset-btn" class="shrink-0 inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-ppink-100 border border-ppink-200 text-ppink-700 text-xs font-bold shadow-sm active:scale-95 transition">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>초기화</span>
+          </button>
+        </div>
+
+        <!-- 카테고리 칩 가로 스크롤 필터 -->
+        <div id="category-chips" class="no-print flex overflow-x-auto no-scrollbar gap-1.5 pb-2 mb-1">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <!-- 1열 카드형 업무 리스트 -->
+        <div id="tasks-list" class="space-y-2.5">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <div id="tasks-empty" class="hidden bg-white rounded-2xl border border-pblue-100 p-8 text-center text-slate-400">
+          <i class="fa-regular fa-folder-open text-2xl text-pblue-300 mb-1.5"></i>
+          <p class="text-xs font-medium">검색 조건에 맞는 업무가 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- ==================== 탭 2: 연락처 ==================== -->
+      <section id="tab-contacts" class="tab-pane">
+        <h2 class="print-title">2. 업체 및 비상연락처 (5곳)</h2>
+
+        <div class="no-print relative mb-3">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-ppink-400 text-xs"></i>
+          <input id="contact-search" type="text" placeholder="업체명·구분·담당업무 검색" class="w-full pl-8 pr-3 py-2.5 text-sm bg-white border border-ppink-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-pblue-300/60 focus:border-pblue-300">
+        </div>
+
+        <div id="contacts-list" class="space-y-2.5">
+          <!-- JS로 렌더링 -->
+        </div>
+
+        <div id="contacts-empty" class="hidden bg-white rounded-2xl border border-ppink-100 p-8 text-center text-slate-400">
+          <i class="fa-regular fa-address-book text-2xl text-ppink-300 mb-1.5"></i>
+          <p class="text-xs font-medium">검색 결과에 맞는 연락처가 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- ==================== 탭 3: 위치 안내 ==================== -->
+      <section id="tab-locations" class="tab-pane">
+        <h2 class="print-title">3. 탕비실 · 비품 위치 안내</h2>
+
+        <div class="no-print flex items-center gap-2 mb-3 text-xs font-bold">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pblue-100 text-pblue-700 border border-pblue-200">
+            <span class="w-2 h-2 rounded-full bg-pblue-400"></span> 탕비실 (4곳)
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ppink-100 text-ppink-700 border border-ppink-200">
+            <span class="w-2 h-2 rounded-full bg-ppink-400"></span> 창고실 (1곳)
+          </span>
+        </div>
+
+        <div id="locations-list" class="space-y-2.5">
+          <!-- JS로 렌더링 -->
+        </div>
+      </section>
+
+      <!-- ==================== 탭 4: 계정 · 링크 ==================== -->
+      <section id="tab-accounts" class="tab-pane">
+        <h2 class="print-title">4. 사이트 계정 · 바로가기 링크</h2>
+
+        <!-- 안내 배너 -->
+        <div class="bg-gradient-to-r from-pblue-100 to-ppink-100 border border-pblue-200 rounded-2xl p-3.5 mb-3 flex items-start gap-2.5 shadow-sm">
+          <div class="w-7 h-7 rounded-lg bg-white text-ppink-500 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <i class="fa-solid fa-shield-halved text-xs"></i>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed font-medium">
+            <span class="font-bold text-pblue-700">미등록 계정 안내:</span> 제이드 / 우체국 / 에스원은 개인 계정 생성 후 로그인 저장하여 사용하세요.
+          </p>
+        </div>
+
+        <div id="accounts-list" class="space-y-2.5">
+          <!-- JS로 렌더링 -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 2. 하단 고정 내비게이션 바 (앱 탭 스타일) -->
+    <nav class="no-print fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-white/95 backdrop-blur-md border-t border-pblue-200/80 shadow-[0_-4px_16px_rgba(56,189,248,0.12)] px-2 py-1.5">
+      <div class="grid grid-cols-4 gap-1">
+        <button data-tab="tab-tasks" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition bg-gradient-to-r from-pblue-100 to-ppink-100 text-pblue-700 font-bold">
+          <i class="fa-solid fa-list-check text-base mb-0.5 text-pblue-500"></i>
+          <span class="text-[11px] leading-none">업무 체크</span>
+        </button>
+        <button data-tab="tab-contacts" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-400 font-medium">
+          <i class="fa-solid fa-address-book text-base mb-0.5"></i>
+          <span class="text-[11px] leading-none">연락처</span>
+        </button>
+        <button data-tab="tab-locations" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-400 font-medium">
+          <i class="fa-solid fa-map-location-dot text-base mb-0.5"></i>
+          <span class="text-[11px] leading-none">위치 안내</span>
+        </button>
+        <button data-tab="tab-accounts" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-400 font-medium">
+          <i class="fa-solid fa-key text-base mb-0.5"></i>
+          <span class="text-[11px] leading-none">계정·링크</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 8. 복사 완료 토스트 알림 -->
+    <div id="toast" class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 pointer-events-none whitespace-nowrap">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-lg border border-pblue-300/40">
+        <i class="fa-solid fa-circle-check text-ppink-300"></i>
+        <span id="toast-msg">복사되었습니다</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== 데이터 정의 ====================
+    const STORAGE_KEY = 'pangyo_mobile_handover_v1';
+
+    const categories = ['전체', '탕비실', '면접·전화', '창고실', '비품주문', '주차등록', '정산'];
+
+    // 4. 14개 업무 항목 모두 포함
+    const tasksData = [
+      {
+        id: 1,
+        cat: '탕비실',
+        title: '출근 직후 오픈 세팅',
+        cycle: '매일 출근 직후',
+        detail: '• 냉장고 생수 가득 채우기\n• 티백 정리함에 커피·티백 채우기\n• 종이컵 / 원두 / 키친타올 채우기'
+      },
+      {
+        id: 2,
+        cat: '탕비실',
+        title: '싱크대 및 음식물 관리',
+        cycle: '매일 수시',
+        detail: '• 싱크대 하수구 채반 음식물은 탁탁 털어 음식물 통에 폐기\n• 냄새 발생 시 핸드워시 또는 주방세제(퐁퐁)로 주변 세척'
+      },
+      {
+        id: 3,
+        cat: '탕비실',
+        title: '커피통 및 선반 정리',
+        cycle: '매주 월 · 수 · 금',
+        detail: '• 커피통 정리 및 비품 정돈\n• 제빙기 및 정수기 밑 선반 정리'
+      },
+      {
+        id: 4,
+        cat: '탕비실',
+        title: '냉장고 내부 폐기처분',
+        cycle: '주 1회',
+        detail: '• 메모에 [부서 / 이름]이 미기재되었거나 장기 방치된 음식물은 과감히 쓰레기통에 폐기'
+      },
+      {
+        id: 5,
+        cat: '탕비실',
+        title: '제빙기 정기 세척',
+        cycle: '정기 / 필요시',
+        detail: '① 종이컵에 구연산을 넣고 물에 녹이기\n② 녹인 구연산 용액을 제빙기에 투입\n③ [세척] 버튼 눌러 세척 진행 후 청소'
+      },
+      {
+        id: 6,
+        cat: '면접·전화',
+        title: '면접자 안내 및 회의실',
+        cycle: '면접 일정 시',
+        detail: '• 본사에서 면접 날짜 / 이름 / 전화번호를 메일로 안내함\n• 미예약 시 홈페이지에서 회의실 예약 후 안내 (※ 추후 숙달 후 진행)'
+      },
+      {
+        id: 7,
+        cat: '면접·전화',
+        title: '회사 전화문의 응대(제이드 관련)',
+        cycle: '수시',
+        detail: '① 제이드(JADE) 관련 상담·문의는 직접 응대하지 않음\n② 홈페이지 \'도입문의\' 안내 후 "2일 이내로 전화가 갑니다"라고만 안내 종료\n③ 통화가 길어지면 본사 직통번호 안내 + 경영지원팀 팀즈(Teams) 미리 공유'
+      },
+      {
+        id: 8,
+        cat: '창고실',
+        title: '창고실(구 서버실) 물품 위치 파악 및 정리',
+        cycle: '수시',
+        detail: '• 구 서버실이 현재 창고실로 변경됨\n• 보관 품목: 생수, 휴지, 물티슈, 종이컵, 커피·티백, 사무용품, 청소도구 등\n• 후임자 본인이 편한 동선대로 정리 가능'
+      },
+      {
+        id: 9,
+        cat: '비품주문',
+        title: '썬오피스 정기 발주',
+        cycle: '매주 목 · 금',
+        detail: '• 기본 주문 품목: 생수, 커피, 휴지, 흰색 재활용 봉투'
+      },
+      {
+        id: 10,
+        cat: '비품주문',
+        title: '기타 소모품 및 종량제봉투 구매',
+        cycle: '재고 소진 시',
+        detail: '• 썬오피스에 없는 물품은 쿠팡·네이버에서 추가 주문\n• 종량제봉투는 편의점별 판매 여부가 다르므로 성남시청 안내 등 미리 확인 권장'
+      },
+      {
+        id: 11,
+        cat: '주차등록',
+        title: '정기주차 차량 변경',
+        cycle: '변동 요청 시',
+        detail: '• 최대 7대 제한 (기존 차량 변경만 가능, 신규 추가 불가)\n• 서류 3종: 재직증명서 / 차량등록증 / 변경신청서\n• 작성 완료 후 스캔하여 삼환하이펙스 관리실 메일 발송'
+      },
+      {
+        id: 12,
+        cat: '주차등록',
+        title: '외부업체 방문 차량 2시간 무료 주차 등록',
+        cycle: '방문객 발생 시',
+        detail: '• 태블릿/노트북에서 AJ파크 접속 → 차량번호 4자리 입력 → [2시간 무료] 적용'
+      },
+      {
+        id: 13,
+        cat: '정산',
+        title: '카드내역서 입력 및 영수증 대조',
+        cycle: '결제 익일 이후',
+        detail: '• 법인카드·우편요금 등 메일 세금계산서 내역과 실제 영수증 금액 대조 후 카드내역서 입력'
+      },
+      {
+        id: 14,
+        cat: '정산',
+        title: '세금명세서 취합 및 본사 전달',
+        cycle: '매월 말일',
+        detail: '• 썬오피스 등에서 수신된 한 달분 세금명세서를 모아 말일에 본사 윤은설 매니저님께 전달'
+      }
+    ];
+
+    const catBadgeStyle = {
+      '탕비실': 'bg-pblue-100 text-pblue-700 border-pblue-200',
+      '면접·전화': 'bg-ppink-100 text-ppink-700 border-ppink-200',
+      '창고실': 'bg-sky-100 text-sky-700 border-sky-200',
+      '비품주문': 'bg-pink-50 text-pink-700 border-pink-200',
+      '주차등록': 'bg-pblue-50 text-pblue-700 border-pblue-200',
+      '정산': 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200'
+    };
+
+    // 5. 연락처 데이터
+    const contactsData = [
+      { category: '청소', name: '클리닉 (청소업체)', phone: '010-9780-6366', desc: '사무실 정기 청소 관련 문의', icon: 'fa-broom', tone: 'blue' },
+      { category: '렌탈 / 가전', name: 'SK매직', phone: '010-2460-8880', desc: '정수기 / 공기청정기 정기점검 및 AS', icon: 'fa-droplet', tone: 'pink' },
+      { category: '사무기기 / 비품', name: '썬오피스', phone: '010-5559-4999', desc: '주간 기본 비품(생수·커피·휴지·봉투) 발주처', icon: 'fa-box-open', tone: 'blue' },
+      { category: '기계 / 설비', name: '원시스템', phone: '010-3367-5612', desc: '복합기 점검, 기계 및 설비 정기점검', icon: 'fa-print', tone: 'pink' },
+      { category: '화분', name: '스토리팜', phone: '010-6246-2648', desc: '사무실 화분 정기점검 관련', icon: 'fa-seedling', tone: 'blue' }
+    ];
+
+    // 6. 위치 안내 데이터
+    const locationsData = [
+      {
+        zone: '탕비실',
+        title: '냉장고',
+        items: '생수 (출근 직후 가득 채우기), 직원 개인 음식물',
+        manage: '주 1회 내부 점검 후 [부서 / 이름] 메모 미기재 또는 방치 음식물은 과감히 폐기',
+        icon: 'fa-temperature-low',
+        isStorage: false
+      },
+      {
+        zone: '탕비실',
+        title: '티백 정리함 & 커피머신',
+        items: '스틱커피, 각종 티백, 종이컵, 커피 원두',
+        manage: '매일 출근 직후 수량 확인 후 가득 채우기 / 커피통은 매주 월·수·금 정리',
+        icon: 'fa-mug-hot',
+        isStorage: false
+      },
+      {
+        zone: '탕비실',
+        title: '싱크대 및 주변',
+        items: '키친타올, 핸드워시, 주방세제(퐁퐁), 하수구 채반',
+        manage: '키친타올 매일 채우기 / 채반 음식물 수시 폐기 / 냄새 시 세제로 주변 세척',
+        icon: 'fa-sink',
+        isStorage: false
+      },
+      {
+        zone: '탕비실',
+        title: '제빙기 & 정수기 밑 선반',
+        items: '제빙기, 구연산(세척용), 여유 소모품',
+        manage: '선반은 월·수·금 정리 / 제빙기는 구연산을 종이컵에 녹여 넣고 [세척] 버튼 청소',
+        icon: 'fa-cube',
+        isStorage: false
+      },
+      {
+        zone: '창고실 (구 서버실)',
+        title: '창고실 내부 전체',
+        items: '생수, 휴지, 물티슈, 종이컵, 커피·티백, 사무용품, 청소도구 등',
+        manage: '구 서버실이 창고실로 변경됨. 고정 배치가 없으므로 후임자가 편한 동선대로 자율 배치 가능',
+        icon: 'fa-warehouse',
+        isStorage: true
+      }
+    ];
+
+    // 7. 계정 · 링크 데이터
+    const accountsData = [
+      {
+        name: 'AJ 파크 주차',
+        id: '2B704',
+        pw: 'hcg1',
+        url: 'http://hipex1.ajpark.kr/login.cs',
+        desc: '외부 방문 차량 2시간 무료 주차 등록',
+        icon: 'fa-square-parking',
+        registered: true
+      },
+      {
+        name: '썬오피스',
+        id: 'human',
+        pw: 'hcg123',
+        url: 'https://www.sunoffice.co.kr/',
+        desc: '주간 기본 비품 정기 발주',
+        icon: 'fa-cart-shopping',
+        registered: true
+      },
+      {
+        name: '오피스 써플라이',
+        id: 'hcgadmin',
+        pw: 'hcgadmin1234!',
+        url: 'https://www.supply.co.kr/shop/member_check.php?ps_url=%2Fshop%2Fmember_form.php',
+        desc: '사무용품 및 기타 비품 주문',
+        icon: 'fa-store',
+        registered: true
+      },
+      {
+        name: '제이드',
+        id: '',
+        pw: '',
+        url: null,
+        desc: '개인 계정 생성 후 로그인 저장',
+        icon: 'fa-building-user',
+        registered: false
+      },
+      {
+        name: '우체국',
+        id: '',
+        pw: '',
+        url: null,
+        desc: '개인 계정 생성 후 로그인 저장',
+        icon: 'fa-envelope',
+        registered: false
+      },
+      {
+        name: '에스원',
+        id: '',
+        pw: '',
+        url: null,
+        desc: '개인 계정 생성 후 로그인 저장',
+        icon: 'fa-shield',
+        registered: false
+      }
+    ];
+
+    // ==================== 상태 관리 ====================
+    let checkedMap = {};
+    let activeCategory = '전체';
+    let taskQuery = '';
+    let contactQuery = '';
+    const pwShown = {};
+
+    function loadChecks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) checkedMap = JSON.parse(raw);
+      } catch (e) {
+        checkedMap = {};
+      }
+    }
+
+    function saveChecks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+      } catch (e) {
+        console.warn('저장 실패', e);
+      }
+    }
+
+    // ==================== 복사 & 토스트 ====================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 1800);
+    }
+
+    function copyText(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} 복사되었습니다`);
+      } catch (e) {
+        showToast('복사에 실패했습니다');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 렌더링 함수 ====================
+    function updateProgress() {
+      const total = tasksData.length;
+      const done = tasksData.filter(t => !!checkedMap[t.id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${done} / ${total} 완료 (${pct}%)`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function renderCategoryChips() {
+      const wrap = document.getElementById('category-chips');
+      wrap.innerHTML = categories.map(cat => {
+        const active = activeCategory === cat;
+        const cls = active
+          ? 'bg-gradient-to-r from-pblue-400 to-ppink-400 text-white border-transparent shadow-sm font-bold'
+          : 'bg-white text-slate-600 border-pblue-200 font-medium';
+        return `<button data-cat="${cat}" class="shrink-0 px-3 py-1.5 rounded-full text-xs border transition active:scale-95 ${cls}">${cat}</button>`;
+      }).join('');
+
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderCategoryChips();
+          renderTasks();
+        });
+      });
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('tasks-list');
+      const empty = document.getElementById('tasks-empty');
+      const q = taskQuery.trim().toLowerCase();
+
+      const filtered = tasksData.filter(t => {
+        const matchCat = activeCategory === '전체' || t.cat === activeCategory;
+        const matchQ = !q ||
+          t.cat.toLowerCase().includes(q) ||
+          t.title.toLowerCase().includes(q) ||
+          t.cycle.toLowerCase().includes(q) ||
+          t.detail.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        updateProgress();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      list.innerHTML = filtered.map(t => {
+        const done = !!checkedMap[t.id];
+        const badge = catBadgeStyle[t.cat] || 'bg-pblue-50 text-pblue-700 border-pblue-200';
+        return `
+          <div class="bg-white rounded-2xl border ${done ? 'border-pblue-100 bg-pblue-50/40' : 'border-pblue-200/80'} shadow-sm p-3.5 transition">
+            <div class="flex items-start gap-3">
+              <!-- 큼직한 터치 체크박스 -->
+              <label class="no-print shrink-0 pt-0.5 cursor-pointer select-none">
+                <input type="checkbox" data-id="${t.id}" ${done ? 'checked' : ''} class="peer sr-only">
+                <div class="w-7 h-7 rounded-xl border-2 border-pblue-300 bg-pblue-50/60 flex items-center justify-center transition peer-checked:bg-gradient-to-br peer-checked:from-pblue-400 peer-checked:to-ppink-400 peer-checked:border-transparent shadow-inner">
+                  <i class="fa-solid fa-check text-white text-xs ${done ? 'opacity-100' : 'opacity-0'} transition"></i>
+                </div>
+              </label>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${badge}">${t.cat}</span>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200">
+                    <i class="fa-regular fa-clock text-ppink-400"></i>${t.cycle}
+                  </span>
+                </div>
+                <h3 class="text-sm font-bold leading-snug ${done ? 'line-through text-slate-400' : 'text-slate-900'}">
+                  <span class="text-pblue-500 mr-1">${t.id}.</span>${t.title}
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed whitespace-pre-line ${done ? 'line-through text-slate-400' : 'text-slate-600'}">${t.detail}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-id');
+          checkedMap[id] = e.target.checked;
+          saveChecks();
+          renderTasks();
+        });
+      });
+
+      updateProgress();
+    }
+
+    function renderContacts() {
+      const list = document.getElementById('contacts-list');
+      const empty = document.getElementById('contacts-empty');
+      const q = contactQuery.trim().toLowerCase();
+
+      const filtered = contactsData.filter(c =>
+        !q ||
+        c.category.toLowerCase().includes(q) ||
+        c.name.toLowerCase().includes(q) ||
+        c.phone.toLowerCase().includes(q) ||
+        c.desc.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      list.innerHTML = filtered.map(c => {
+        const isBlue = c.tone === 'blue';
+        const iconCls = isBlue
+          ? 'bg-pblue-100 text-pblue-600 border-pblue-200'
+          : 'bg-ppink-100 text-ppink-600 border-ppink-200';
+        const telHref = `tel:${c.phone.replace(/[^0-9]/g, '')}`;
+        return `
+          <div class="bg-white rounded-2xl border border-pblue-200/80 shadow-sm p-4">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="w-11 h-11 rounded-2xl border flex items-center justify-center text-base shrink-0 ${iconCls}">
+                <i class="fa-solid ${c.icon}"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="text-[11px] font-bold ${isBlue ? 'text-pblue-600' : 'text-ppink-600'}">${c.category}</span>
+                <h3 class="text-base font-bold text-slate-900 leading-tight">${c.name}</h3>
+                <p class="text-xs text-slate-600 mt-1">${c.desc}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-pblue-50">
+              <button onclick="copyText('${c.phone}', '번호가')" class="no-print flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-pblue-50 border border-pblue-200 text-pblue-700 text-xs font-bold active:scale-95 transition">
+                <i class="fa-regular fa-copy"></i>
+                <span>${c.phone}</span>
+              </button>
+              <a href="${telHref}" class="no-print flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-pblue-400 to-ppink-400 text-white text-xs font-bold shadow-sm active:scale-95 transition">
+                <i class="fa-solid fa-phone"></i>
+                <span>전화걸기</span>
+              </a>
+              <span class="hidden print:inline col-span-2 text-xs font-bold text-slate-800">${c.phone}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLocations() {
+      const list = document.getElementById('locations-list');
+      list.innerHTML = locationsData.map(loc => {
+        const badgeCls = loc.isStorage
+          ? 'bg-ppink-100 text-ppink-700 border-ppink-200'
+          : 'bg-pblue-100 text-pblue-700 border-pblue-200';
+        const iconBox = loc.isStorage
+          ? 'bg-gradient-to-br from-ppink-400 to-ppink-500 text-white'
+          : 'bg-gradient-to-br from-pblue-400 to-sky-400 text-white';
+        return `
+          <div class="bg-white rounded-2xl border border-pblue-200/80 shadow-sm p-4">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm shrink-0 ${iconBox}">
+                <i class="fa-solid ${loc.icon}"></i>
+              </div>
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border mb-0.5 ${badgeCls}">${loc.zone}</span>
+                <h3 class="text-sm font-bold text-slate-900">${loc.title}</h3>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="bg-pblue-50/70 rounded-xl p-2.5 border border-pblue-100">
+                <div class="font-bold text-pblue-700 mb-0.5"><i class="fa-solid fa-boxes-stacked mr-1"></i>보관 품목</div>
+                <p class="text-slate-700">${loc.items}</p>
+              </div>
+              <div class="bg-ppink-50/70 rounded-xl p-2.5 border border-ppink-100">
+                <div class="font-bold text-ppink-700 mb-0.5"><i class="fa-solid fa-clipboard-check mr-1"></i>관리 기준</div>
+                <p class="text-slate-700 leading-relaxed">${loc.manage}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAccounts() {
+      const list = document.getElementById('accounts-list');
+      list.innerHTML = accountsData.map((acc, idx) => {
+        const shown = !!pwShown[idx];
+        const masked = '•'.repeat(Math.max(acc.pw.length, 4));
+        return `
+          <div class="bg-white rounded-2xl border border-pblue-200/80 shadow-sm p-4">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl ${acc.registered ? 'bg-gradient-to-br from-pblue-100 to-ppink-100 text-pblue-700' : 'bg-slate-100 text-slate-400'} flex items-center justify-center shrink-0">
+                  <i class="fa-solid ${acc.icon} text-sm"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-bold text-slate-900 truncate">${acc.name}</h3>
+                  <p class="text-[11px] text-slate-500 truncate">${acc.desc}</p>
+                </div>
+              </div>
+              ${acc.url ? `
+                <a href="${acc.url}" target="_blank" rel="noopener noreferrer" class="no-print shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-pblue-400 to-ppink-400 text-white text-[11px] font-bold shadow-sm active:scale-95 transition">
+                  <span>이동</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              ` : `
+                <span class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-400 text-[10px] font-bold border border-slate-200">미등록</span>
+              `}
+            </div>
+
+            ${acc.registered ? `
+              <div class="space-y-1.5 pt-2.5 border-t border-pblue-50 text-xs">
+                <div class="flex items-center justify-between gap-2 bg-pblue-50/70 rounded-xl px-3 py-2 border border-pblue-100">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-bold text-pblue-700 w-6">ID</span>
+                    <code class="font-mono font-bold text-slate-900 truncate">${acc.id}</code>
+                  </div>
+                  <button onclick="copyText('${acc.id}', '아이디가')" class="no-print shrink-0 px-2.5 py-1 rounded-lg bg-white border border-pblue-200 text-pblue-700 text-[11px] font-bold active:scale-95">
+                    <i class="fa-regular fa-copy mr-0.5"></i>복사
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-2 bg-ppink-50/70 rounded-xl px-3 py-2 border border-ppink-100">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-bold text-ppink-700 w-6">PW</span>
+                    <code class="font-mono font-bold text-slate-900 truncate">${shown ? acc.pw : masked}</code>
+                  </div>
+                  <div class="no-print flex items-center gap-1 shrink-0">
+                    <button onclick="togglePw(${idx})" class="w-7 h-7 rounded-lg bg-white border border-ppink-200 text-ppink-600 flex items-center justify-center active:scale-95" aria-label="비밀번호 보기 전환">
+                      <i class="fa-regular ${shown ? 'fa-eye-slash' : 'fa-eye'} text-[11px]"></i>
+                    </button>
+                    <button onclick="copyText('${acc.pw}', '비밀번호가')" class="px-2.5 py-1 rounded-lg bg-white border border-ppink-200 text-ppink-700 text-[11px] font-bold active:scale-95">
+                      <i class="fa-regular fa-copy mr-0.5"></i>복사
+                    </button>
+                  </div>
+                </div>
+                <p class="hidden print:block text-[10px] text-slate-500 break-all pt-1">${acc.url}</p>
+              </div>
+            ` : `
+              <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-400 italic">
+                개인 계정 생성 후 로그인 저장하여 사용하세요.
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePw(idx) {
+      pwShown[idx] = !pwShown[idx];
+      renderAccounts();
+    }
+
+    // ==================== 하단 탭 전환 ====================
+    function setupTabs() {
+      const btns = document.querySelectorAll('.nav-btn');
+      const panes = document.querySelectorAll('.tab-pane');
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          btns.forEach(b => {
+            b.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-400 font-medium';
+            const icon = b.querySelector('i');
+            if (icon) icon.classList.remove('text-pblue-500');
+          });
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition bg-gradient-to-r from-pblue-100 to-ppink-100 text-pblue-700 font-bold';
+          const activeIcon = btn.querySelector('i');
+          if (activeIcon) activeIcon.classList.add('text-pblue-500');
+
+          panes.forEach(p => p.classList.remove('active'));
+          const targetEl = document.getElementById(target);
+          if (targetEl) targetEl.classList.add('active');
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // ==================== 초기화 ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadChecks();
+      setupTabs();
+      renderCategoryChips();
+      renderTasks();
+      renderContacts();
+      renderLocations();
+      renderAccounts();
+
+      document.getElementById('task-search').addEventListener('input', (e) => {
+        taskQuery = e.target.value;
+        renderTasks();
+      });
+
+      document.getElementById('contact-search').addEventListener('input', (e) => {
+        contactQuery = e.target.value;
+        renderContacts();
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        checkedMap = {};
+        saveChecks();
+        renderTasks();
+        showToast('체크 항목이 초기화되었습니다');
+      });
+    });
+  </script>
+</body>
+</html>
